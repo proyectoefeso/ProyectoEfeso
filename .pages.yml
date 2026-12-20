@@ -1,0 +1,314 @@
+# Panel de contenido de Proyecto Éfeso (Pages CMS: https://app.pagescms.org)
+# Cada vez que alguien guarda, se crea un commit y el sitio se vuelve a publicar solo.
+
+media:
+  input: public/uploads
+  output: /uploads
+  categories: [image]
+  rename: safe
+  maxsize: 5MB
+
+content:
+  # ---------- Agenda ----------
+  - name: actividades
+    label: Actividades (agenda)
+    type: collection
+    path: src/content/actividades
+    format: yaml-frontmatter
+    filename: "{fields.fecha}-{primary}.md"
+    create:
+      label: Nueva actividad
+    view:
+      fields: [titulo, fecha, lugar]
+      primary: titulo
+      sort: [fecha]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+        description: Si dura varios días, es el primer día. Pasada la fecha, la actividad desaparece sola de la web.
+        options:
+          format: yyyy-MM-dd
+      - name: hasta
+        label: Hasta (opcional)
+        type: date
+        description: Solo para actividades de varios días.
+        options:
+          format: yyyy-MM-dd
+      - name: horario
+        label: Horario
+        type: string
+        description: "Por ejemplo: 19 h, o Sábados, 17 h"
+      - name: lugar
+        label: Lugar
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: flyer
+        label: Flyer
+        type: image
+        description: Imagen vertical (4:5), por ejemplo 1080 × 1350 px.
+      - name: boton
+        label: Texto del botón
+        type: string
+        description: "Por ejemplo: Anotarme, Cómo llegar"
+      - name: link
+        label: Link del botón
+        type: string
+        description: WhatsApp, formulario de inscripción, mapa…
+      - name: ejemplo
+        label: Es contenido de ejemplo
+        type: boolean
+        default: false
+
+  # ---------- Artículos ----------
+  - name: articulos
+    label: Artículos
+    type: collection
+    path: src/content/articulos
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    create:
+      label: Nuevo artículo
+    view:
+      fields: [titulo, fecha, categoria, borrador]
+      primary: titulo
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categoria
+        label: Categoría
+        type: string
+        description: "Por ejemplo: Arte y fe, Música, Adviento"
+      - name: imagen
+        label: Imagen principal
+        type: image
+      - name: resumen
+        label: Resumen
+        type: text
+        description: Una o dos líneas. Se ve en la tarjeta y al compartir el link.
+      - name: autor
+        label: Autor
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
+      - name: borrador
+        label: Borrador (no se publica)
+        type: boolean
+        default: false
+      - name: ejemplo
+        label: Es contenido de ejemplo
+        type: boolean
+        default: false
+
+  # ---------- Grupos ----------
+  - name: grupos
+    label: Grupos
+    type: collection
+    path: src/content/grupos
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    create:
+      label: Nuevo grupo
+    view:
+      fields: [nombre, cuando, orden]
+      primary: nombre
+      default:
+        sort: orden
+        order: asc
+    fields:
+      - name: nombre
+        label: Nombre
+        type: string
+        required: true
+      - name: icono
+        label: Ícono
+        type: select
+        default: stars
+        options:
+          values:
+            - { value: stars, label: Estrella }
+            - { value: music-note-beamed, label: Música }
+            - { value: fire, label: Llama / vela }
+            - { value: book, label: Libro }
+            - { value: palette, label: Arte }
+            - { value: people, label: Personas }
+            - { value: heart, label: Corazón }
+            - { value: cup-hot, label: Encuentro }
+            - { value: camera, label: Cámara }
+            - { value: mic, label: Micrófono }
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: cuando
+        label: Cuándo se reúne
+        type: string
+      - name: orden
+        label: Orden
+        type: number
+        default: 10
+        description: Los números más bajos aparecen primero.
+      - name: ejemplo
+        label: Es contenido de ejemplo
+        type: boolean
+        default: false
+
+  # ---------- Música ----------
+  - name: musica
+    label: Música
+    type: collection
+    path: src/content/musica
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    create:
+      label: Nueva canción
+    view:
+      fields: [titulo, plataforma, orden]
+      primary: titulo
+      default:
+        sort: orden
+        order: asc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: detalle
+        label: Detalle
+        type: string
+        description: "Por ejemplo: Canción · Spotify"
+      - name: plataforma
+        label: Plataforma
+        type: select
+        default: spotify
+        options:
+          values:
+            - { value: youtube, label: YouTube }
+            - { value: spotify, label: Spotify }
+            - { value: otra, label: Otra }
+      - name: link
+        label: Link
+        type: string
+        required: true
+      - name: destacado
+        label: Mostrar como video grande
+        type: boolean
+        default: false
+        description: Solo para videos de YouTube. Se muestra el primero marcado.
+      - name: portada
+        label: Portada del video (opcional)
+        type: image
+        description: Si no se carga, se usa la miniatura de YouTube.
+      - name: credito
+        label: Crédito debajo del video
+        type: string
+      - name: orden
+        label: Orden
+        type: number
+        default: 10
+
+  # ---------- Textos fijos ----------
+  - name: efeso
+    label: Qué es Éfeso e historia
+    type: file
+    path: src/data/efeso.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: destacado, label: Párrafo destacado, type: text }
+      - { name: texto, label: Texto, type: text, description: Dejá una línea en blanco entre párrafos. }
+      - { name: imagen, label: Imagen grande, type: image }
+      - { name: imagenDescripcion, label: Descripción de la imagen (para lectores de pantalla), type: string }
+      - { name: imagenFicha, label: Ficha de la obra, type: string }
+      - { name: historiaTitulo, label: Título de la historia, type: string }
+      - name: historia
+        label: Historia
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{cuando}"
+        fields:
+          - { name: cuando, label: Momento o año, type: string }
+          - { name: texto, label: Texto, type: text }
+      - { name: ejemplo, label: Es contenido de ejemplo, type: boolean }
+
+  - name: anuales
+    label: Actividades anuales
+    type: file
+    path: src/data/anuales.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - name: items
+        label: Actividades
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{mes}: {titulo}"
+        fields:
+          - { name: mes, label: Cuándo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - { name: ejemplo, label: Es contenido de ejemplo, type: boolean }
+
+  - name: templo-vivo
+    label: Templo vivo
+    type: file
+    path: src/data/templo-vivo.json
+    fields:
+      - { name: antetitulo, label: Texto sobre el título, type: string }
+      - { name: texto, label: Texto, type: text, description: Dejá una línea en blanco entre párrafos. }
+      - { name: cuando, label: Cuándo, type: string }
+      - { name: donde, label: Dónde, type: string }
+      - { name: paraQuien, label: Para quién, type: string }
+      - { name: imagen, label: Imagen, type: image }
+      - { name: imagenDescripcion, label: Descripción de la imagen, type: string }
+      - { name: boton, label: Texto del botón, type: string }
+      - { name: botonLink, label: Link del botón, type: string }
+      - { name: ejemplo, label: Es contenido de ejemplo, type: boolean }
+
+  - name: sitio
+    label: Portada, contacto y donaciones
+    type: file
+    path: src/data/sitio.json
+    fields:
+      - { name: portadaTitulo, label: Título de la portada, type: string }
+      - { name: portadaTexto, label: Texto de la portada, type: text }
+      - { name: portadaImagen, label: Imagen de la portada, type: image }
+      - { name: portadaImagenDescripcion, label: Descripción de la imagen de portada, type: string }
+      - { name: portadaFicha, label: Ficha de la obra de portada, type: string }
+      - { name: whatsappGrupo, label: Link al grupo de anuncios de WhatsApp, type: string }
+      - { name: whatsappEncargado, label: WhatsApp del encargado (solo números, con 549), type: string }
+      - { name: whatsappEncargadoTexto, label: WhatsApp del encargado (como se muestra), type: string }
+      - { name: instagram, label: Usuario de Instagram (sin @), type: string }
+      - { name: spotify, label: Link de Spotify, type: string }
+      - { name: lugar, label: Lugar, type: string }
+      - { name: direccion, label: Dirección, type: string }
+      - { name: contactoTexto, label: Texto de contacto, type: text }
+      - { name: donarTitulo, label: Título de donaciones, type: string }
+      - { name: donarTexto, label: Texto de donaciones, type: text }
+      - { name: alias, label: Alias, type: string }
+      - { name: cbu, label: CBU / CVU (opcional), type: string }
+      - { name: titular, label: Titular de la cuenta, type: string }
+      - { name: donarEjemplo, label: Los datos bancarios son de ejemplo, type: boolean }
