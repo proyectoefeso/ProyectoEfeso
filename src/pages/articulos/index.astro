@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Barra from '../../components/Barra.astro';
+import Tarjeta from '../../components/TarjetaArticulo.astro';
+import { u } from '../../lib/util';
+const articulos = (await getCollection('articulos', ({ data }) => !data.borrador)).sort((a, b) => b.data.fecha.localeCompare(a.data.fecha));
+const inicio = u('/');
+---
+<Base titulo="Artículos | Proyecto Éfeso" descripcion="Artículos de Proyecto Éfeso para leer y rezar." inicio={inicio}>
+  <Barra inicio={inicio} fija />
+  <main id="contenido" class="seccion">
+    <div class="container-xxl px-4">
+      <a class="dorado text-decoration-none d-inline-block mb-4" href={`${inicio}#articulos`}><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Volver</a>
+      <h1 class="titulo t-pagina mb-5">Artículos</h1>
+      <div class="row g-4 g-lg-5">
+        {articulos.map((a) => <div class="col-md-6 col-lg-4"><Tarjeta articulo={a} /></div>)}
+      </div>
+    </div>
+  </main>
+</Base>

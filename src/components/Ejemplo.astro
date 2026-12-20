@@ -1,0 +1,6 @@
+---
+// Etiqueta "de ejemplo". Desaparece cuando en el panel se destilda "Es contenido de ejemplo".
+interface Props { si?: boolean; texto?: string; class?: string; style?: string }
+const { si = false, texto = 'Contenido de ejemplo', class: clase = '', style } = Astro.props;
+---
+{si && <span class:list={['ejemplo', clase]} style={style}>{texto}</span>}

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Ejemplo from './Ejemplo.astro';
+import Tarjeta from './TarjetaArticulo.astro';
+import { u } from '../lib/util';
+const todos = (await getCollection('articulos', ({ data }) => !data.borrador)).sort((a, b) => b.data.fecha.localeCompare(a.data.fecha));
+const ultimos = todos.slice(0, 3);
+---
+{ultimos.length > 0 && (
+<section class="articulos seccion" id="articulos" data-grupo="mas">
+  <div class="container-xxl px-4">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4 mb-lg-5">
+      <div>
+        <p class="antetitulo">Artículos</p>
+        <h2 class="titulo t-seccion">Para leer y rezar</h2>
+      </div>
+      <Ejemplo si={ultimos.some((a) => a.data.ejemplo)} class="mb-0" />
+    </div>
+    <div class="row g-4 g-lg-5">
+      {ultimos.map((a) => <div class="col-md-4"><Tarjeta articulo={a} /></div>)}
+    </div>
+    {todos.length > 3 && <a class="btn btn-linea-dorada mt-5" href={u('/articulos/')}>Ver todos los artículos</a>}
+  </div>
+</section>
+)}

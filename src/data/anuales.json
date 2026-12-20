@@ -1,0 +1,31 @@
+{
+  "titulo": "Actividades anuales",
+  "items": [
+    {
+      "mes": "Febrero",
+      "titulo": "Retiro de verano",
+      "texto": "Un fin de semana fuera de la ciudad para rezar, descansar y conocernos."
+    },
+    {
+      "mes": "Marzo",
+      "titulo": "Templo vivo",
+      "texto": "El encuentro más grande del año."
+    },
+    {
+      "mes": "Semana Santa",
+      "titulo": "Triduo Pascual con los frailes",
+      "texto": "Cantamos y servimos en las celebraciones del convento."
+    },
+    {
+      "mes": "Todo el año",
+      "titulo": "Talleres de arte",
+      "texto": "Canto, pintura e iconografía, por ciclos."
+    },
+    {
+      "mes": "Diciembre",
+      "titulo": "Charlas de Adviento",
+      "texto": "Encuentros para prepararnos a la Navidad."
+    }
+  ],
+  "ejemplo": true
+}

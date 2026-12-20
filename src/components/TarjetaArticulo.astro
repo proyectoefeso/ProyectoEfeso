@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fechaLarga, u } from '../lib/util';
+interface Props { articulo: CollectionEntry<'articulos'> }
+const { id, data: a } = Astro.props.articulo;
+---
+<a class="articulo" href={u(`/articulos/${id}/`)}>
+  {a.imagen && <div class="articulo-img"><img src={u(a.imagen)} loading="lazy" alt=""></div>}
+  <span class="meta">{[a.categoria, fechaLarga(a.fecha)].filter(Boolean).join(' · ')}</span>
+  <h3>{a.titulo}</h3>
+  {a.resumen && <p>{a.resumen}</p>}
+</a>

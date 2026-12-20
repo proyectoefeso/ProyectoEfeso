@@ -1,0 +1,49 @@
+---
+// Menú lateral (compu) / hoja de "Más" (celular) y barra flotante de abajo (celular).
+import sitio from '../data/sitio.json';
+import { ESTRELLA } from '../lib/util';
+interface Props { inicio?: string }
+const { inicio = '' } = Astro.props;
+
+const secciones = [
+  { id: 'efeso', texto: 'Éfeso', icono: 'stars' },
+  { id: 'grupos', texto: 'Grupos', icono: 'people' },
+  { id: 'agenda', texto: 'Actividades', icono: 'calendar-event' },
+  { id: 'templo-vivo', texto: 'Templo vivo', icono: 'fire' },
+  { id: 'musica', texto: 'Música', icono: 'music-note-beamed' },
+  { id: 'articulos', texto: 'Artículos', icono: 'journal-text' },
+  { id: 'donar', texto: 'Donar y contacto', icono: 'heart' },
+];
+const abajo = [
+  { id: 'efeso', texto: 'Éfeso', icono: 'stars' },
+  { id: 'agenda', texto: 'Agenda', icono: 'calendar-event' },
+  { id: 'templo-vivo', texto: 'Templo vivo', icono: 'fire' },
+  { id: 'musica', texto: 'Música', icono: 'music-note-beamed' },
+];
+---
+<div class="offcanvas offcanvas-start lateral" tabindex="-1" id="menu" aria-labelledby="menu-titulo">
+  <div class="offcanvas-header px-4 pt-4">
+    <p class="marca d-flex align-items-center gap-2 mb-0" id="menu-titulo"><svg viewBox="-476 -476 952 952" aria-hidden="true"><polygon points={ESTRELLA} /></svg>Proyecto Éfeso</p>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar el menú"></button>
+  </div>
+  <div class="offcanvas-body px-4 pb-4">
+    <ul class="menu-lista">
+      {secciones.map((s) => (
+        <li><a href={`${inicio}#${s.id}`} data-seccion={s.id}><i class={`bi bi-${s.icono}`} aria-hidden="true"></i>{s.texto}</a></li>
+      ))}
+    </ul>
+    <a class="btn btn-dorado" href={sitio.whatsappGrupo}>Sumate al grupo de anuncios</a>
+    <div class="menu-redes">
+      <a href={`https://www.instagram.com/${sitio.instagram}/`} aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href={sitio.spotify} aria-label="Spotify"><i class="bi bi-spotify"></i></a>
+      <a href={`https://api.whatsapp.com/send?phone=${sitio.whatsappEncargado}`} aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+  </div>
+</div>
+
+<nav class="inferior" aria-label="Menú rápido">
+  {abajo.map((s) => (
+    <a href={`${inicio}#${s.id}`} data-seccion={s.id}><i class={`bi bi-${s.icono}`} aria-hidden="true"></i>{s.texto}</a>
+  ))}
+  <button type="button" data-abrir-menu aria-controls="menu" data-seccion="mas"><i class="bi bi-three-dots" aria-hidden="true"></i>Más</button>
+</nav>

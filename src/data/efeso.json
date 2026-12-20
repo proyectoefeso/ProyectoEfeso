@@ -1,0 +1,28 @@
+{
+  "titulo": "Jóvenes, oración y arte en el Convento Santo Domingo",
+  "destacado": "Proyecto Éfeso reúne a jóvenes de 18 a 35 años en torno a los frailes dominicos del Convento Santo Domingo, en Av. Belgrano 380.",
+  "texto": "Rezamos juntos, hacemos música, nos formamos y aprendemos a poner el arte al servicio de la fe. El nombre recuerda a Éfeso, la ciudad donde el concilio proclamó a María Madre de Dios.",
+  "imagen": "/uploads/fra-angelico-anunciacion.jpg",
+  "imagenDescripcion": "«La Anunciación» de Fra Angelico: el ángel Gabriel se inclina ante la Virgen María bajo una galería de arcos",
+  "imagenFicha": "«La Anunciación», Fra Angelico, fraile dominico. Convento de San Marcos, Florencia, siglo XV.",
+  "historiaTitulo": "Cómo empezó todo",
+  "historia": [
+    {
+      "cuando": "Inicio",
+      "texto": "Un grupo de jóvenes empieza a reunirse con los frailes para rezar y cantar juntos."
+    },
+    {
+      "cuando": "Música",
+      "texto": "Llegan las primeras grabaciones y el videoclip «Regina Caeli», junto a los frailes dominicos."
+    },
+    {
+      "cuando": "Templo vivo",
+      "texto": "Nace la actividad que hoy es el encuentro más grande del año."
+    },
+    {
+      "cuando": "Hoy",
+      "texto": "Grupos de música, oración, formación y talleres, abiertos a quien quiera sumarse."
+    }
+  ],
+  "ejemplo": true
+}

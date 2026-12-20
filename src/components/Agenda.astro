@@ -1,0 +1,87 @@
+---
+// Agenda: las actividades salen de src/content/actividades (se cargan desde Pages CMS).
+// Las que ya pasaron se ocultan solas en el navegador (ver scripts/sitio.js), sin volver a publicar.
+import { getCollection } from 'astro:content';
+import Ejemplo from './Ejemplo.astro';
+import sitio from '../data/sitio.json';
+import anuales from '../data/anuales.json';
+import { fechaCorta, u } from '../lib/util';
+
+const actividades = (await getCollection('actividades')).map((a) => a.data).sort((a, b) => a.fecha.localeCompare(b.fecha));
+const cuando = (a: (typeof actividades)[number]) => [fechaCorta(a.fecha, a.hasta), a.horario].filter(Boolean).join(' · ');
+---
+<section class="seccion" id="agenda">
+  <div class="container-xxl px-4">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+      <div>
+        <p class="antetitulo">Actividades</p>
+        <h2 class="titulo t-seccion">Lo que se viene</h2>
+      </div>
+      <a class="btn btn-linea-dorada" href={sitio.whatsappGrupo}>Avisame de cada actividad</a>
+    </div>
+    <span class="ejemplo" id="agenda-aviso" hidden>Actividades de ejemplo</span>
+    <div class="flyers" id="agenda-lista">
+      {actividades.map((a) => (
+        <button type="button" class="flyer"
+          data-fin={a.hasta || a.fecha} data-ejemplo={a.ejemplo ? '1' : undefined}
+          data-titulo={a.titulo} data-cuando={cuando(a)} data-lugar={a.lugar}
+          data-descripcion={a.descripcion} data-flyer={u(a.flyer)} data-boton={a.boton} data-link={a.link}>
+          <span class="flyer-img">
+            {a.flyer && <img src={u(a.flyer)} loading="lazy" alt={`Flyer: ${a.titulo}`}>}
+            <span class="flyer-fecha">{fechaCorta(a.fecha, a.hasta)}</span>
+          </span>
+          <h3>{a.titulo}</h3>
+          <p>{[cuando(a), a.lugar].filter(Boolean).join(' · ')}</p>
+        </button>
+      ))}
+    </div>
+    <div class="agenda-vacia" id="agenda-vacia" hidden={actividades.length > 0}>
+      <p class="fs-5 mb-2">Pronto anunciamos las próximas actividades.</p>
+      <p class="suave mb-3">Sumate al grupo de anuncios y te avisamos apenas estén.</p>
+      <a class="btn btn-dorado" href={sitio.whatsappGrupo}>Entrar al grupo de anuncios</a>
+    </div>
+  </div>
+</section>
+
+{anuales.items.length > 0 && (
+<section class="seccion pt-0" id="anuales" data-grupo="agenda">
+  <div class="container-xxl px-4">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="antetitulo">Durante el año</p>
+        <h2 class="titulo t-seccion mb-3">{anuales.titulo}</h2>
+        <Ejemplo si={anuales.ejemplo} />
+      </div>
+      <div class="col-lg-8">
+        <ul class="anuales">
+          {anuales.items.map((x) => (
+            <li><span class="mes">{x.mes}</span><div><h3 class="titulo t-cancion mb-1">{x.titulo}</h3><p class="suave mb-0">{x.texto}</p></div></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+)}
+
+<div class="modal fade" id="flyer-modal" tabindex="-1" aria-labelledby="flyer-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h2 class="titulo t-cancion modal-title" id="flyer-titulo"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-6"><img class="modal-flyer" id="flyer-img" alt=""></div>
+          <div class="col-md-6 d-flex flex-column gap-2">
+            <p class="dorado fw-semibold mb-0" id="flyer-cuando"></p>
+            <p class="suave mb-0" id="flyer-lugar"></p>
+            <p class="mb-3" id="flyer-desc"></p>
+            <a class="btn btn-dorado align-self-start" id="flyer-link" href="#"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

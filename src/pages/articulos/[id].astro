@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Barra from '../../components/Barra.astro';
+import Ejemplo from '../../components/Ejemplo.astro';
+import { fechaLarga, u } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const articulos = await getCollection('articulos', ({ data }) => !data.borrador);
+  return articulos.map((articulo) => ({ params: { id: articulo.id }, props: { articulo } }));
+}
+const { articulo } = Astro.props;
+const a = articulo.data;
+const { Content } = await render(articulo);
+const inicio = u('/');
+---
+<Base titulo={`${a.titulo} | Proyecto Éfeso`} descripcion={a.resumen || a.titulo} imagen={a.imagen || undefined} inicio={inicio}>
+  <Barra inicio={inicio} fija />
+  <main id="contenido">
+    <article class="seccion">
+      <div class="container-xxl px-4">
+        <div class="lectura mx-auto">
+          <a class="dorado text-decoration-none d-inline-block mb-4" href={`${inicio}#articulos`}><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Volver</a>
+          <p class="antetitulo">{[a.categoria, fechaLarga(a.fecha)].filter(Boolean).join(' · ')}</p>
+          <h1 class="titulo t-pagina mb-4">{a.titulo}</h1>
+          {a.resumen && <p class="fs-5 suave mb-4">{a.resumen}</p>}
+          <Ejemplo si={a.ejemplo} texto="Artículo de ejemplo" />
+        </div>
+        {a.imagen && <img class="lectura-img" src={u(a.imagen)} alt="">}
+        <div class="lectura mx-auto cuerpo">
+          <Content />
+          {a.autor && <p class="suave mt-5">— {a.autor}</p>}
+        </div>
+      </div>
+    </article>
+  </main>
+</Base>

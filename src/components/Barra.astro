@@ -1,0 +1,17 @@
+---
+// Barra de arriba: en la compu, hamburguesa a la izquierda + Donar y Sumate a la derecha.
+import sitio from '../data/sitio.json';
+import { ESTRELLA, u } from '../lib/util';
+interface Props { inicio?: string; fija?: boolean }
+const { inicio = '', fija = false } = Astro.props;
+---
+<nav class:list={['barra', { fija }]} aria-label="Principal">
+  <div class="container-xxl px-4 d-flex align-items-center gap-3">
+    <button class="hamburguesa solo-compu" type="button" data-abrir-menu aria-controls="menu" aria-label="Abrir el menú"><i class="bi bi-list" aria-hidden="true"></i></button>
+    <a class="marca d-flex align-items-center gap-2" href={inicio ? inicio : '#inicio'}><svg viewBox="-476 -476 952 952" aria-hidden="true"><polygon points={ESTRELLA} /></svg>Proyecto Éfeso</a>
+    <div class="ms-auto d-flex gap-2 solo-compu">
+      <a class="btn btn-linea" href={`${inicio}#donar`}>Donar</a>
+      <a class="btn btn-dorado" href={sitio.whatsappGrupo}>Sumate</a>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,49 @@
+---
+import '@fontsource/marcellus';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.min.css';
+import '../styles/estilos.css';
+import Menus from '../components/Menus.astro';
+import Pie from '../components/Pie.astro';
+import sitio from '../data/sitio.json';
+import { u } from '../lib/util';
+
+interface Props { titulo?: string; descripcion?: string; imagen?: string; inicio?: string }
+const {
+  titulo = 'Proyecto Éfeso | Anunciar la belleza del Evangelio',
+  descripcion = sitio.portadaTexto,
+  imagen = sitio.portadaImagen,
+  inicio = '',
+} = Astro.props;
+const imagenAbsoluta = new URL(u(imagen), Astro.site).href;
+---
+<!doctype html>
+<html lang="es-AR" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion}>
+  <meta name="theme-color" content="#0D0A08">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={titulo}>
+  <meta property="og:description" content={descripcion}>
+  <meta property="og:image" content={imagenAbsoluta}>
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')}>
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2 btn btn-crema" href="#contenido">Ir al contenido</a>
+  <slot />
+  <Pie inicio={inicio} />
+  <Menus inicio={inicio} />
+  <script>
+    import '../scripts/sitio.js';
+  </script>
+</body>
+</html>

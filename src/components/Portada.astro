@@ -1,0 +1,23 @@
+---
+import Barra from './Barra.astro';
+import sitio from '../data/sitio.json';
+import { u } from '../lib/util';
+---
+<header class="portada" id="inicio" data-grupo="efeso">
+  <div class="portada-obra">
+    <img src={u(sitio.portadaImagen)} width="1689" height="1386" fetchpriority="high" alt={sitio.portadaImagenDescripcion}>
+  </div>
+  <Barra />
+  <div class="container-xxl px-4 portada-texto">
+    <h1 class="titulo t-portada mb-4">{sitio.portadaTitulo}</h1>
+    <div class="row g-4 align-items-center justify-content-between">
+      <div class="col-lg-6">
+        <p class="texto fs-5 mb-0">{sitio.portadaTexto}</p>
+      </div>
+      <div class="col-lg-auto d-flex flex-wrap gap-2">
+        <a class="btn btn-dorado" href={sitio.whatsappGrupo}>Sumate por WhatsApp</a>
+        <a class="btn btn-linea" href="#agenda">Ver próximas actividades</a>
+      </div>
+    </div>
+  </div>
+</header>

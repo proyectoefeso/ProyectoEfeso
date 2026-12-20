@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import sitio from '../data/sitio.json';
+import { idYoutube, u } from '../lib/util';
+const temas = (await getCollection('musica')).map((m) => m.data).sort((a, b) => a.orden - b.orden);
+const video = temas.find((t) => t.destacado && t.plataforma === 'youtube' && idYoutube(t.link));
+const ICONO = { youtube: 'youtube', spotify: 'spotify', otra: 'play-fill' } as const;
+---
+<section class="seccion" id="musica">
+  <div class="container-xxl px-4">
+    <p class="antetitulo">Música disponible</p>
+    <h2 class="titulo t-seccion mb-4 mb-lg-5">Música para rezar</h2>
+    <div class="row g-4 g-lg-5">
+      {video && (
+        <div class="col-lg-7">
+          <a class="video ratio ratio-16x9" id="videoclip" data-video={idYoutube(video.link)} data-titulo={video.titulo} href={video.link} aria-label={`Reproducir ${video.titulo}`}>
+            <img src={video.portada ? u(video.portada) : `https://i.ytimg.com/vi/${idYoutube(video.link)}/maxresdefault.jpg`} loading="lazy" alt={`Portada del videoclip ${video.titulo}`}>
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>
+          </a>
+          {video.credito && <p class="ficha mt-3 mb-0">{video.credito}</p>}
+        </div>
+      )}
+      <div class={video ? 'col-lg-5' : 'col-lg-8'}>
+        <ol class="temas">
+          {temas.map((t, i) => (
+            <li>
+              <span class="num">{i + 1}</span>
+              <span class="tema"><strong>{t.titulo}</strong>{t.detalle && <span>{t.detalle}</span>}</span>
+              <a class="oir" href={t.link} aria-label={`Escuchar ${t.titulo}`}><i class={`bi bi-${ICONO[t.plataforma]}`}></i></a>
+            </li>
+          ))}
+        </ol>
+        <a class="btn btn-linea-dorada mt-3" href={sitio.spotify}>Toda la música en Spotify</a>
+      </div>
+    </div>
+  </div>
+</section>

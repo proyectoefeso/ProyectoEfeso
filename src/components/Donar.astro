@@ -1,0 +1,46 @@
+---
+import Ejemplo from './Ejemplo.astro';
+import sitio from '../data/sitio.json';
+import { ESTRELLA } from '../lib/util';
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sitio.direccion + ', Argentina')}`;
+---
+<section class="donar seccion" id="donar" data-grupo="mas">
+  <div class="container-xxl px-4">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <h2 class="titulo t-pagina mb-4">{sitio.donarTitulo}</h2>
+        <p class="fs-5 texto mb-4">{sitio.donarTexto}</p>
+        <Ejemplo si={sitio.donarEjemplo} texto="Datos bancarios de ejemplo" style="color:var(--crema);border-color:rgba(244,235,221,.5)" />
+        <dl class="alias mb-0">
+          <dt>Alias</dt>
+          <dd id="alias">{sitio.alias}</dd>
+          {sitio.cbu && <><dt>CBU / CVU</dt><dd class="fs-5">{sitio.cbu}</dd></>}
+          <dt>Titular</dt>
+          <dd class="fs-5">{sitio.titular}</dd>
+          <button class="btn btn-crema" type="button" id="copiar-alias"><i class="bi bi-copy me-2" aria-hidden="true"></i><span>Copiar alias</span></button>
+        </dl>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-none d-lg-block">
+        <svg class="sumate-estrella" viewBox="-476 -476 952 952" aria-hidden="true"><polygon points={ESTRELLA} /></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacto seccion" id="contacto" data-grupo="mas">
+  <div class="container-xxl px-4">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <p class="antetitulo">Contacto</p>
+        <h2 class="titulo t-seccion mb-4">Sumate o escribinos</h2>
+        <p class="suave texto">{sitio.contactoTexto}</p>
+        <a class="btn btn-dorado mt-2" href={sitio.whatsappGrupo}>Entrar al grupo de anuncios</a>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <a class="contacto-item" href={`https://api.whatsapp.com/send?phone=${sitio.whatsappEncargado}`}><i class="bi bi-whatsapp" aria-hidden="true"></i><span><strong>WhatsApp del encargado</strong><span class="suave">{sitio.whatsappEncargadoTexto}</span></span></a>
+        <a class="contacto-item" href={`https://www.instagram.com/${sitio.instagram}/`}><i class="bi bi-instagram" aria-hidden="true"></i><span><strong>Instagram</strong><span class="suave">@{sitio.instagram}</span></span></a>
+        <a class="contacto-item" href={mapa}><i class="bi bi-geo-alt" aria-hidden="true"></i><span><strong>{sitio.lugar}</strong><span class="suave">{sitio.direccion} · Cómo llegar</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>

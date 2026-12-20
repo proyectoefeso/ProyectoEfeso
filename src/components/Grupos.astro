@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Ejemplo from './Ejemplo.astro';
+const grupos = (await getCollection('grupos')).sort((a, b) => a.data.orden - b.data.orden);
+const hayEjemplos = grupos.some((g) => g.data.ejemplo);
+---
+{grupos.length > 0 && (
+<section class="grupos seccion" id="grupos" data-grupo="efeso">
+  <div class="container-xxl px-4">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4 mb-lg-5">
+      <div>
+        <p class="antetitulo">Grupos</p>
+        <h2 class="titulo t-seccion">Encontrá tu lugar</h2>
+      </div>
+      <Ejemplo si={hayEjemplos} class="mb-0" />
+    </div>
+    <div class="row g-3 g-lg-4">
+      {grupos.map(({ data: g }) => (
+        <div class="col-sm-6 col-lg-3">
+          <article class="grupo">
+            <i class={`bi bi-${g.icono}`} aria-hidden="true"></i>
+            <h3 class="titulo t-cancion">{g.nombre}</h3>
+            <p class="suave mb-0">{g.descripcion}</p>
+            {g.cuando && <p class="cuando mb-0">{g.cuando}</p>}
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+)}

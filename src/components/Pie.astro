@@ -1,0 +1,27 @@
+---
+import sitio from '../data/sitio.json';
+interface Props { inicio?: string }
+const { inicio = '' } = Astro.props;
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sitio.direccion + ', Argentina')}`;
+---
+<footer class="py-5">
+  <div class="container-xxl px-4">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <p class="marca mb-2">Proyecto Éfeso</p>
+        <p class="mb-0 suave">{sitio.lugar}<br><a href={mapa}>{sitio.direccion}</a></p>
+      </div>
+      <div class="col-md-4">
+        <ul class="list-unstyled mb-0">
+          <li><a href={`https://www.instagram.com/${sitio.instagram}/`}>Instagram: @{sitio.instagram}</a></li>
+          <li><a href={sitio.spotify}>Spotify</a></li>
+          <li><a href="https://hemosvistosugloria.op.org.ar/">Hemos Visto Su Gloria</a></li>
+          <li><a href={`${inicio}#donar`}>Donar</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        {sitio.portadaFicha && <p class="ficha mb-0">En la portada: {sitio.portadaFicha}</p>}
+      </div>
+    </div>
+  </div>
+</footer>

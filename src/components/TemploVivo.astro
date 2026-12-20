@@ -1,0 +1,30 @@
+---
+import Ejemplo from './Ejemplo.astro';
+import t from '../data/templo-vivo.json';
+import sitio from '../data/sitio.json';
+import { u } from '../lib/util';
+---
+<section class="templo seccion" id="templo-vivo">
+  <div class="container-xxl px-4">
+    <div class="row g-5 align-items-center">
+      <div class="col-md-5">
+        <div class="templo-obra"><img src={u(t.imagen)} loading="lazy" alt={t.imagenDescripcion}></div>
+      </div>
+      <div class="col-md-7 col-lg-6 offset-lg-1">
+        <p class="antetitulo">{t.antetitulo}</p>
+        <h2 class="titulo t-pagina mb-4">Templo vivo</h2>
+        <Ejemplo si={t.ejemplo} />
+        {t.texto.split(/\n\s*\n/).filter(Boolean).map((p, i) => <p class:list={['texto', { 'fs-5': i === 0, suave: i > 0 }]}>{p}</p>)}
+        <dl class="datos my-4">
+          <div><dt>Cuándo</dt><dd>{t.cuando}</dd></div>
+          <div><dt>Dónde</dt><dd>{t.donde}</dd></div>
+          <div><dt>Para quién</dt><dd>{t.paraQuien}</dd></div>
+        </dl>
+        <div class="d-flex flex-wrap gap-2">
+          {t.boton && <a class="btn btn-dorado" href={t.botonLink}>{t.boton}</a>}
+          <a class="btn btn-linea" href={`https://www.instagram.com/${sitio.instagram}/`}>Fotos en Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
